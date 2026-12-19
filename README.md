@@ -2,6 +2,8 @@
 
 > Invitations your guests can't wait to open.
 
+**Live demo:** [wedding-sooty-three.vercel.app](https://wedding-sooty-three.vercel.app/)
+
 Aura Invitations is a full-stack web platform for **animated digital wedding invitations**. Every invitation opens with a cinematic entrance: a wax seal breaks, a palace gate swings open or a tilet scroll unrolls. After that, guests see the couple's story, music, schedule, venue directions, a live countdown and an RSVP form, all from one link on their phone.
 
 Couples choose a design and send a request from the storefront, then follow it in a private client portal. The studio team builds, publishes and manages every invitation from an admin studio.
@@ -13,6 +15,8 @@ The designs are made for Ethiopian celebrations: Habesha kemis and tilet, Nikah 
 ---
 
 ## Screenshots
+
+Want to see more? Open the [live site](https://wedding-sooty-three.vercel.app/) and try any design's entrance for yourself.
 
 ### Landing page
 Animated phone previews of the invitation designs, with live RSVP and countdown cards.
