@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b4a52"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#fbf6f1"/>
+  <text x="500" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#2a1418">Aura Invitations: System Architecture</text>
+  <text x="500" y="66" text-anchor="middle" font-size="13" fill="#6b4a52">One Next.js application serves the storefront, the invitations, the client portal and the admin studio</text>
+
+  <!-- Users -->
+  <rect x="60" y="95" width="250" height="78" rx="14" fill="#fdeef0" stroke="#8a2d4a" stroke-width="2"/>
+  <text x="185" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#2a1418">Guest</text>
+  <text x="185" y="150" text-anchor="middle" font-size="12" fill="#6b4a52">opens the link on a phone, RSVPs</text>
+
+  <rect x="375" y="95" width="250" height="78" rx="14" fill="#fdeef0" stroke="#8a2d4a" stroke-width="2"/>
+  <text x="500" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#2a1418">Couple (client)</text>
+  <text x="500" y="150" text-anchor="middle" font-size="12" fill="#6b4a52">requests a design, chats, sees RSVPs</text>
+
+  <rect x="690" y="95" width="250" height="78" rx="14" fill="#fdeef0" stroke="#8a2d4a" stroke-width="2"/>
+  <text x="815" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#2a1418">Admin (studio)</text>
+  <text x="815" y="150" text-anchor="middle" font-size="12" fill="#6b4a52">builds, publishes, pauses invitations</text>
+
+  <line x1="185" y1="173" x2="185" y2="222" stroke="#6b4a52" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="173" x2="500" y2="222" stroke="#6b4a52" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="815" y1="173" x2="815" y2="222" stroke="#6b4a52" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="510" y="203" font-size="11" fill="#6b4a52">HTTPS</text>
+
+  <!-- Next.js app -->
+  <rect x="40" y="228" width="920" height="230" rx="18" fill="#2a1418" stroke="#c9a35b" stroke-width="2"/>
+  <text x="64" y="258" font-size="16" font-weight="700" fill="#e8c98a">Next.js 14 (App Router) · React 18 · TypeScript</text>
+
+  <!-- Pages -->
+  <rect x="64" y="274" width="410" height="80" rx="12" fill="#3d1f26" stroke="#8a5a63"/>
+  <text x="80" y="298" font-size="14" font-weight="700" fill="#fbf6f1">Pages</text>
+  <text x="80" y="320" font-size="12" fill="#e9d8d2">/  storefront  ·  /e/[slug]  invitation  ·  /portal</text>
+  <text x="80" y="340" font-size="12" fill="#e9d8d2">/dashboard/[slug]  RSVP list  ·  /admin  studio</text>
+
+  <!-- Middleware -->
+  <rect x="490" y="274" width="446" height="80" rx="12" fill="#3d1f26" stroke="#8a5a63"/>
+  <text x="506" y="298" font-size="14" font-weight="700" fill="#fbf6f1">Edge middleware</text>
+  <text x="506" y="320" font-size="12" fill="#e9d8d2">checks signed JWT session cookies (jose)</text>
+  <text x="506" y="340" font-size="12" fill="#e9d8d2">before any /api/admin or /api/client call</text>
+
+  <!-- API -->
+  <rect x="64" y="366" width="620" height="78" rx="12" fill="#3d1f26" stroke="#8a5a63"/>
+  <text x="80" y="390" font-size="14" font-weight="700" fill="#fbf6f1">API route handlers  (Zod validation, rate limiting)</text>
+  <text x="80" y="412" font-size="12" fill="#e9d8d2">public: templates, invitations, requests, RSVP   ·   auth: admin login, client magic link</text>
+  <text x="80" y="431" font-size="12" fill="#e9d8d2">client: profile, requests, chat   ·   admin: invitations, templates, clients, uploads   ·   host: RSVPs</text>
+
+  <rect x="700" y="366" width="236" height="78" rx="12" fill="#3d1f26" stroke="#8a5a63"/>
+  <text x="716" y="390" font-size="14" font-weight="700" fill="#fbf6f1">Media route</text>
+  <text x="716" y="412" font-size="12" fill="#e9d8d2">/media/[file] serves uploaded</text>
+  <text x="716" y="431" font-size="12" fill="#e9d8d2">couple photos and songs</text>
+
+  <!-- Arrows down -->
+  <line x1="300" y1="458" x2="300" y2="512" stroke="#6b4a52" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="818" y1="458" x2="818" y2="512" stroke="#6b4a52" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="560" y1="458" x2="560" y2="512" stroke="#6b4a52" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Data -->
+  <rect x="64" y="518" width="430" height="92" rx="14" fill="#f6ecd6" stroke="#c9a35b" stroke-width="2"/>
+  <text x="80" y="546" font-size="15" font-weight="700" fill="#2a1418">Database  (Prisma ORM)</text>
+  <text x="80" y="568" font-size="12" fill="#6b4a52">Template · Invitation · Rsvp · Client · ClientUser</text>
+  <text x="80" y="588" font-size="12" fill="#6b4a52">InvitationRequest · Conversation · Message · AdminUser</text>
+
+  <rect x="510" y="518" width="200" height="92" rx="14" fill="#f6ecd6" stroke="#c9a35b" stroke-width="2"/>
+  <text x="526" y="546" font-size="15" font-weight="700" fill="#2a1418">Email</text>
+  <text x="526" y="568" font-size="12" fill="#6b4a52">one-time sign-in links</text>
+  <text x="526" y="588" font-size="12" fill="#6b4a52">for the client portal</text>
+
+  <rect x="726" y="518" width="210" height="92" rx="14" fill="#f6ecd6" stroke="#c9a35b" stroke-width="2"/>
+  <text x="742" y="546" font-size="15" font-weight="700" fill="#2a1418">File storage</text>
+  <text x="742" y="568" font-size="12" fill="#6b4a52">uploaded photos and music</text>
+  <text x="742" y="588" font-size="12" fill="#6b4a52">(sharp for images)</text>
+</svg>
